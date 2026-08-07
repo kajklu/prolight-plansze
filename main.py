@@ -93,6 +93,7 @@ def run_socket(uart):
     message = osc.check_for_message(uart)
     if message:
         address = message[0]
+        print(message)
         if address is None:
             return
         if address.startswith(config.MESSAGE_FILTER):
@@ -184,10 +185,11 @@ def blink_diodes(diodes_dict):
 
 
 if __name__ == "__main__":
-    socket = setup_network()
+    socket = setup_network(3)
     saved_addresses = load_addresses()
 
     diodes = setup_diodes(socket,saved_addresses)
+    socket = setup_network(2)
 
     # socket = setup_network()
     last_blink = time.ticks_ms()

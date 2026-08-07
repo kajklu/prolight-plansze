@@ -1,4 +1,3 @@
-MODE = 3  # tryb pracy UART
 GATEWAY = "192.168.1.1"  # Adres Twojego routera
 LOCAL_IP = "192.168.1.200"  # Adres IP tej płytki
 SUBNET_MASK = "255.255.255.0" # maska sieci

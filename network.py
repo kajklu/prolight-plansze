@@ -17,13 +17,13 @@ def correct_type(variable):
 
 
 
-def setup_network():
+def setup_network(mode=2):
     print("============= Konfiguracja sieci =============")
     uart = UART(1, baudrate=9600, tx=Pin(20), rx=Pin(21))
     ch9120 = CH9120(uart)
 
     ch9120.enter_config()
-    ch9120.set_mode(config.MODE)
+    ch9120.set_mode(mode)
     ch9120.set_localIP(correct_type(config.LOCAL_IP))
     ch9120.set_subnetMask(correct_type(config.SUBNET_MASK))
     ch9120.set_gateway(correct_type(config.GATEWAY))
